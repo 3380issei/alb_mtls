@@ -6,18 +6,6 @@ Application Load Balancer の mTLS（Verify mode）を、バックエンドな�
 - CA を S3 → ALB Trust Store に登録
 - HTTPS リスナーでクライアント証明書を検証し、固定レスポンス `mTLS success!` を返す
 
-ECS や EC2 は使いません。既存 VPC や ACM 証明書も不要です。
-
-## 公開してよいもの / いけないもの
-
-| 載せてよい | 載せない |
-|---|---|
-| Terraform コード、証明書生成スクリプト、README | `terraform.tfstate`（アカウント ID、ARN、インポートした秘密鍵が入る） |
-| `terraform.tfvars.example` | `terraform.tfvars`（環境固有の値） |
-| | `certs/*.key` と生成済み証明書一式 |
-
-ALB のパブリック IP / DNS 自体は「秘密情報」ではありませんが、インターネットに出ている実験用エンドポイントです。このリポジトリではセキュリティグループを **apply 実行元のグローバル IP** に絞っています。実験が終わったら必ず `terraform destroy` してください。
-
 ## 必要環境
 
 - Terraform >= 1.5
